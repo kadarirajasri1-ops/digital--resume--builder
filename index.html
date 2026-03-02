@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Resume Builder</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 500px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        textarea {
+            height: 70px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4e73df;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #2e59d9;
+        }
+
+        #resumeOutput {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f8f9fc;
+            border-radius: 8px;
+        }
+
+        #resumeOutput h2 {
+            border-bottom: 2px solid #4e73df;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        #resumeOutput h3 {
+            margin-top: 15px;
+            color: #4e73df;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Digital Resume Builder</h1>
+
+    <input type="text" id="nameInput" placeholder="Enter your full name">
+    <input type="text" id="emailInput" placeholder="Enter your email">
+
+    <textarea id="educationInput" placeholder="Enter your education details"></textarea>
+
+    <textarea id="skillsInput" placeholder="Enter your skills separated by comma"></textarea>
+
+    <button onclick="generateResume()">Generate Resume</button>
+
+    <div id="resumeOutput"></div>
+
+</div>
+
+<script>
+function generateResume() {
+    var name = document.getElementById("nameInput").value;
+    var email = document.getElementById("emailInput").value;
+    var education = document.getElementById("educationInput").value;
+    var skills = document.getElementById("skillsInput").value;
+
+    name = name.toUpperCase();
+
+    var skillsArray = skills.split(",");
+    var skillsList = "<ul>";
+
+    for (var i = 0; i < skillsArray.length; i++) {
+        skillsList += "<li>" + skillsArray[i].trim() + "</li>";
+    }
+
+    skillsList += "</ul>";
+
+    document.getElementById("resumeOutput").innerHTML =
+        "<h2>" + name + "</h2>" +
+        "<p><strong>Email:</strong> " + email + "</p>" +
+        "<h3>Education</h3>" +
+        "<p>" + education + "</p>" +
+        "<h3>Skills</h3>" +
+        skillsList;
+}
+</script>
+
+</body>
+</html>
